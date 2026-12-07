@@ -233,6 +233,7 @@ button:not(:disabled){cursor:pointer}
 .vn:hover,.vn:focus-visible{color:var(--accent);text-decoration-color:currentColor}
 .vn sup{font:500 11px "Instrument Sans",sans-serif;color:var(--muted);margin-left:4px;font-style:normal}
 .vp{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--muted);background:var(--bg);color:var(--ink);font:500 13px "Instrument Sans",sans-serif}
+@media (prefers-reduced-motion:reduce){.lanes{mask-image:none}.lane{width:auto;flex-wrap:wrap}.vn[aria-hidden]{display:none}.vp{display:none}}
 @media (max-width:640px){.venues{grid-template-columns:1fr auto}.venues>span{grid-column:1}.lanes{grid-column:1/-1;grid-row:2}}
 @keyframes slide{to{transform:translateX(-50%)}}
 </style>
