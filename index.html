@@ -62,9 +62,9 @@ button:not(:disabled){cursor:pointer}
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="gloss" id="gloss" role="tooltip"></div>
 <header class="top"><b>Eko Setyo Purwanto</b>
-  <nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#papers">Papers</a><a href="#query">Query</a><a href="#contact">Contact</a></nav></header>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#papers">Papers</a><a href="#query">Query</a><a href="#contact">Contact</a></nav></header>
 <ul class="index" aria-label="On this page">
-  <li><a href="#top">Introduction</a></li><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#experience">Experience</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#papers">Papers</a></li><li><a href="#query">Query</a></li><li><a href="#contact">Contact</a></li></ul>
+  <li><a href="#top">Introduction</a></li><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#papers">Papers</a></li><li><a href="#query">Query</a></li><li><a href="#contact">Contact</a></li></ul>
 
 <style>
 .hero{text-align:center;padding-top:clamp(24px,5vw,64px)}
@@ -214,10 +214,16 @@ button:not(:disabled){cursor:pointer}
 .grow{min-height:30px}
 .grow>span{font-size:14px;color:var(--muted);text-align:right}
 .track{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}
-.gb{position:absolute;top:10px;height:10px;border-radius:5px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.gb{position:absolute;top:10px;padding:0;border:0;cursor:pointer;height:10px;border-radius:5px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .gb.now{background:var(--accent)}
 .gb.pt{width:10px!important;border-radius:50%;margin-left:-5px}
 .gantt.in .gb{transform:scaleX(1)}
+.gb::before{content:"";position:absolute;inset:-9px -3px}
+.gb::after{content:attr(data-t);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,4px);padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:500 13px/1.2 "Instrument Sans",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5}
+.gb.end::after{left:auto;right:0;transform:translateY(4px)}
+.gb:hover::after,.gb:focus-visible::after,.gb:focus::after{opacity:1;transform:translate(-50%,0)}
+.gb.end:hover::after,.gb.end:focus-visible::after,.gb.end:focus::after{transform:none}
+.gb:hover,.gb:focus-visible{filter:brightness(1.25)}
 .gantt figcaption{font:italic 15px Newsreader,serif;color:var(--muted);margin:12px 0 0 calc(11rem + 16px)}
 @media (max-width:700px){.gantt .axis,.grow{grid-template-columns:6.5rem minmax(0,1fr);gap:10px}.grow>span{font-size:12.5px}.gantt figcaption{margin-left:0}.axis div span:nth-child(even){display:none}}
 @media (max-width:700px){.roles button{grid-template-columns:minmax(0,1fr) auto}.roles .when{grid-column:1/-1}.roles .body p{padding-left:0}}
@@ -244,7 +250,7 @@ button:not(:disabled){cursor:pointer}
 
 <section class="band" id="experience"><div class="wrap">
   <h2>Where I have worked</h2>
-  <figure class="gantt rv" id="gantt"><div class="axis" id="axis"></div><div id="grows"></div><figcaption>2016 to 2026. Roles I still hold run to the right edge.</figcaption></figure>
+  <figure class="gantt rv" id="gantt"><div class="axis" id="axis"></div><div id="grows"></div><figcaption>Work from 2017 to 2026. Roles I still hold run to the right edge.</figcaption></figure>
   <ul class="roles" id="roles"></ul>
 </div></section>
 
@@ -256,6 +262,31 @@ button:not(:disabled){cursor:pointer}
 .cols li{padding:10px 0;border-bottom:1px solid var(--line)}
 .cols li small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
 </style>
+<style>
+.edu{background:var(--card)}
+.degrees{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.deg{padding:28px 28px 26px;border-radius:18px;box-shadow:0 0 0 1px var(--line);background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.deg .lvl{font-size:13.5px;color:var(--accent);font-weight:600}
+.deg h3{font-size:clamp(24px,2.6vw,30px);font-weight:400}
+.deg .sch{margin:0;color:var(--ink)}
+.deg .per{margin:0;font-size:14.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gpa{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:end}
+.gpa strong{font:300 clamp(44px,5vw,58px)/1 Newsreader,serif;font-variant-numeric:lining-nums tabular-nums}
+.gpa span{font-size:14px;color:var(--muted);padding-bottom:6px}
+.meter{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:var(--w);background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+.degrees.in .meter i,.degrees:not(.rv) .meter i{transform:scaleX(1)}
+</style>
+<section class="band edu" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <ol class="degrees rv" id="degrees">
+    <li class="deg"><span class="lvl">Master's degree (S2)</span><h3>Master of Computer Science (M.Kom)</h3><p class="sch">Bina Nusantara University, Jakarta</p><p class="per">Sep 2020 to Feb 2022</p>
+      <div class="gpa"><strong>3.93</strong><span>GPA, out of 4.00</span><div class="meter" role="img" aria-label="GPA 3.93 out of 4.00"><i style="--w:98.25%"></i></div></div></li>
+    <li class="deg"><span class="lvl">Bachelor's degree (S1)</span><h3>Bachelor of Informatics Engineering Education (S.Pd)</h3><p class="sch">Yogyakarta State University (UNY), Yogyakarta</p><p class="per">Aug 2016 to Feb 2020</p>
+      <div class="gpa"><strong>3.77</strong><span>GPA, out of 4.00</span><div class="meter" role="img" aria-label="GPA 3.77 out of 4.00"><i style="--w:94.25%"></i></div></div></li>
+  </ol>
+</div></section>
+
 <section class="band teach" id="teaching"><div class="wrap">
   <h2>Teaching, training and assessing</h2>
   <div class="cols">
@@ -264,9 +295,6 @@ button:not(:disabled){cursor:pointer}
       <li>"Become an AWS Cloud Engineer"<small>Instructor for KOMINFO and Amazon Web Services, three cohorts in 2022, 2023 and 2024</small></li>
       <li>PPTI program, BCA Learning Institute<small>Database Technology, Jul to Oct 2024</small></li>
       <li>Teacher competency test (UKG), Avicenna schools<small>Assessor for Informatics teachers, primary to senior high, 2026</small></li></ul></div>
-    <div><h3>Education</h3><ul>
-      <li>Master of Computer Science (M.Kom)<small>Bina Nusantara University, 2020 to 2022, GPA 3.93 of 4.00</small></li>
-      <li>Bachelor of Informatics Engineering Education (S.Pd)<small>Yogyakarta State University, 2016 to 2020, GPA 3.77 of 4.00</small></li></ul></div>
   </div>
 </div></section>
 
@@ -342,7 +370,7 @@ mark{background:color-mix(in srgb,var(--accent) 18%,transparent);color:inherit;b
 <section class="band sql" id="query"><div class="wrap grid">
   <div class="intro"><h2>Query my work in SQL</h2>
     <p>I teach databases, so I built a small read-only SQL engine into this page. It runs on the same data you see above. Pick an example or write your own.</p>
-    <div class="schema"><b>papers</b>(year, title, venue, theme)<br><b>courses</b>(name, faculty)<br><b>roles</b>(started, title, org)<br><br>SELECT, WHERE with = != &gt; &lt; LIKE and AND, COUNT(*), GROUP BY, ORDER BY, LIMIT.</div></div>
+    <div class="schema"><b>papers</b>(year, title, venue, theme)<br><b>courses</b>(name, faculty)<br><b>roles</b>(started, title, org)<br><b>education</b>(degree, school, started, finished, gpa)<br><br>SELECT, WHERE with = != &gt; &lt; LIKE and AND, COUNT(*), GROUP BY, ORDER BY, LIMIT.</div></div>
   <div class="term2">
     <div class="bar" id="examples"></div>
     <form class="prompt" id="sqlf"><label for="sql">sql&gt;</label><input id="sql" aria-label="SQL query" autocomplete="off" spellcheck="false" value="SELECT year, COUNT(*) FROM papers GROUP BY year ORDER BY year DESC"><button type="submit">Run</button></form>
@@ -385,7 +413,7 @@ const h1=$(".hero h1");{let i=0;h1.innerHTML=h1.textContent.split(" ").map(w=>`<
 h1.setAttribute("aria-label","Eko Setyo Purwanto");
 $("#ring .ticks").innerHTML=Array.from({length:72},(_,i)=>{const a=i/72*Math.PI*2,r1=i%6?98:95,c=Math.cos(a),s=Math.sin(a);return`<line x1="${100+c*r1}" y1="${100+s*r1}" x2="${100+c*100}" y2="${100+s*100}" stroke="currentColor" stroke-width="${i%6?.4:.7}"/>`}).join("");
 const revealIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");revealIO.unobserve(en.target)}}),{threshold:.15,rootMargin:"0px 0px -8% 0px"});
-const autoRv=()=>{["section .label","section h2",".essay>p",".nums",".room",".cols>div",".roles>li",".ptools",".sql .intro",".term2",".contact .mail",".contact .elsewhere"].forEach(sel=>$$(sel).forEach((el,i)=>{
+const autoRv=()=>{["section .label","section h2",".essay>p",".nums",".room",".cols>div",".roles>li",".edu h2",".ptools",".sql .intro",".term2",".contact .mail",".contact .elsewhere"].forEach(sel=>$$(sel).forEach((el,i)=>{
     if(el.getBoundingClientRect().top>innerHeight*.95){el.classList.add("rv");el.style.setProperty("--d",(i%4)*.08+"s")}}));
   $$(".rv").forEach(el=>revealIO.observe(el))};
 
@@ -593,12 +621,13 @@ document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(d
 
 const DB={papers:{cols:["year","title","venue","theme"],rows:pubs.map(p=>({year:p[0],title:p[1],venue:p[2],theme:p[3]}))},
  courses:{cols:["name","faculty"],rows:courses.map(c=>({name:c,faculty:"Computer Science"}))},
- roles:{cols:["started","title","org"],rows:roles.map(r=>({started:r[0],title:r[2],org:r[3]}))}};
+ roles:{cols:["started","title","org"],rows:roles.map(r=>({started:r[0],title:r[2],org:r[3]}))},
+ education:{cols:["degree","school","started","finished","gpa"],rows:[{degree:"M.Kom",school:"Bina Nusantara University",started:"2020-09",finished:"2022-02",gpa:3.93},{degree:"S.Pd",school:"Yogyakarta State University",started:"2016-08",finished:"2020-02",gpa:3.77}]}};
 const run=sql=>{
   const m=sql.trim().replace(/;\s*$/,"").match(/^select\s+(.+?)\s+from\s+(\w+)(?:\s+where\s+(.+?))?(?:\s+group\s+by\s+(\w+))?(?:\s+order\s+by\s+(\S+)(?:\s+(asc|desc))?)?(?:\s+limit\s+(\d+))?$/i);
   if(!m){if(/^\s*(insert|update|delete|drop|create|alter)\b/i.test(sql))throw"This little engine is read-only. Try a SELECT instead.";throw"I couldn't parse that. The shape is SELECT columns FROM table [WHERE ...] [GROUP BY ...] [ORDER BY ...] [LIMIT n]."}
   const [,colsS,tbl,whereS,group,order,dir,limit]=m,T=DB[tbl.toLowerCase()];
-  if(!T)throw`Unknown table "${tbl}". Try papers, courses or roles.`;
+  if(!T)throw`Unknown table "${tbl}". Try papers, courses, roles or education.`;
   const known=c=>{if(!T.cols.includes(c))throw`Unknown column "${c}" in ${tbl.toLowerCase()}. Columns: ${T.cols.join(", ")}.`;return c};
   let rows=T.rows;
   if(whereS)whereS.split(/\s+and\s+/i).forEach(cond=>{const c=cond.match(/^(\w+)\s*(=|!=|<>|>=|<=|>|<|like)\s*(.+)$/i);if(!c)throw`I couldn't read the condition "${cond}".`;
@@ -620,7 +649,7 @@ console.assert(run("SELECT COUNT(*) FROM papers").rows[0][0]===pubs.length,"sql 
 console.assert(run("select title from papers where theme = 'iot'").rows.length===5,"sql where");
 console.assert(run("SELECT year, COUNT(*) FROM papers GROUP BY year ORDER BY year DESC").rows[0][0]===2026,"sql group");
 console.assert(run("SELECT title FROM papers WHERE title LIKE '%x-ray%'").rows.length===3,"sql like");
-const ex=["SELECT year, COUNT(*) FROM papers GROUP BY year ORDER BY year DESC","SELECT title, year FROM papers WHERE theme = 'iot'","SELECT title FROM papers WHERE title LIKE '%retinopathy%' ORDER BY year","SELECT theme, COUNT(*) FROM papers GROUP BY theme ORDER BY count DESC","SELECT * FROM courses","SELECT * FROM roles ORDER BY started DESC"];
+const ex=["SELECT year, COUNT(*) FROM papers GROUP BY year ORDER BY year DESC","SELECT title, year FROM papers WHERE theme = 'iot'","SELECT title FROM papers WHERE title LIKE '%retinopathy%' ORDER BY year","SELECT theme, COUNT(*) FROM papers GROUP BY theme ORDER BY count DESC","SELECT * FROM courses","SELECT * FROM roles ORDER BY started DESC","SELECT degree, school, gpa FROM education"];
 const sqlIn=$("#sql"),outEl=$("#out"),hist=[];let hi=0;
 $("#examples").innerHTML=ex.map((s,i)=>`<button type="button" data-i="${i}">${esc(s.replace(/^SELECT /,"").slice(0,34))}${s.length>41?"...":""}</button>`).join("");
 const exec=()=>{const s=sqlIn.value;if(s.trim()&&hist[hist.length-1]!==s)hist.push(s);hi=hist.length;
@@ -643,15 +672,15 @@ $(".lanes").addEventListener("click",e=>{const b=e.target.closest(".vn");if(!b)r
   q.value=b.dataset.k;drawP();if(view!=="list")$('.ptools [data-view=list]').click();
   $("#papers").scrollIntoView({behavior:still?"auto":"smooth"});q.focus({preventScroll:true})});
 $("#vpause").addEventListener("click",e=>{const p=$(".venues").classList.toggle("paused");e.currentTarget.setAttribute("aria-pressed",p);e.currentTarget.textContent=p?"Play":"Pause"});
-const Y0=2016,Y1=2027,pos=y=>(y-Y0)/(Y1-Y0)*100;
+const Y0=2017,Y1=2027,pos=y=>(y-Y0)/(Y1-Y0)*100;
 $("#axis").innerHTML=`<div></div><div>${Array.from({length:Y1-Y0},(_,i)=>`<span style="left:${pos(Y0+i)}%">${Y0+i}</span>`).join("")}</div>`;
-const NOW=2026.95,spans=[["Bachelor (UNY)",[[2016.6,2020.15]]],["IT Support",[[2017.1,2020.15]]],["Internship",[[2018.5,2018.67,1]]],["Master (BINUS)",[[2020.7,2022.15]]],["Lecturer",[[2020.7,NOW,0,1]]],["Employability",[[2022.1,NOW,0,1]]],["AWS training",[[2022.2,0,1],[2023.1,0,1],[2024.1,0,1]]],["BCA PPTI",[[2024.5,2024.8]]],["UKG assessor",[[2026.7,NOW,0,1]]]];
-$("#grows").innerHTML=spans.map(([n,segs],r)=>`<div class="grow"><span>${esc(n)}</span><div class="track">${segs.map(([a,b,pt,now])=>`<i class="gb${now?" now":""}${pt&&!b?" pt":""}" style="left:${pos(a)}%;width:${b?pos(b)-pos(a):0}%;--d:${r*.09}s"></i>`).join("")}</div></div>`).join("");
+const NOW=2026.95,spans=[["IT Support",[[2017.1,2020.15,0,0,"Feb 2017 to Feb 2020"]]],["Internship",[[2018.5,2018.67,1,0,"Jul to Aug 2018"]]],["Lecturer",[[2020.7,NOW,0,1,"Sep 2020 to now"]]],["Employability",[[2022.1,NOW,0,1,"Feb 2022 to now"]]],["AWS training",[[2022.2,0,1,0,"Mar to Apr 2022"],[2023.1,0,1,0,"Feb to Mar 2023"],[2024.1,0,1,0,"Feb to Mar 2024"]]],["BCA PPTI",[[2024.5,2024.8,0,0,"Jul to Oct 2024"]]],["UKG assessor",[[2026.83,NOW,0,1,"Nov 2026 to now"]]]];
+$("#grows").innerHTML=spans.map(([n,segs],r)=>`<div class="grow"><span>${esc(n)}</span><div class="track">${segs.map(([a,b,pt,now,when])=>`<button type="button" class="gb${now?" now end":""}${pt&&!b?" pt":""}" data-t="${esc(when)}" aria-label="${esc(n)}, ${esc(when)}" style="left:${pos(a)}%;width:${b?pos(b)-pos(a):0}%;--d:${r*.09}s"></button>`).join("")}</div></div>`).join("");
 const counts=years.map(y=>[y,pubs.filter(p=>p[0]===y).length]),mxc=Math.max(...counts.map(c=>c[1]));
 $("#yrs").innerHTML=counts.map(([y,n],i)=>`<div><b>${n}</b><i style="height:${n/mxc*100}%;--d:${i*.1}s"></i><span>${y}</span></div>`).join("")+`<figcaption>Papers per year</figcaption>`;
 $("#yrs").setAttribute("aria-label","Papers per year: "+counts.map(([y,n])=>`${y}, ${n}`).join("; "));
-$("#gantt").setAttribute("aria-label","Timeline of study and work from 2016 to 2026");
-if(still){$$(".pipe,.gantt,.yrs").forEach(e=>e.classList.add("in"))}else{autoRv()}
+$("#gantt").setAttribute("aria-label","Timeline of work from 2017 to 2026");
+if(still){$$(".pipe,.gantt,.yrs,.degrees").forEach(e=>e.classList.add("in"))}else{autoRv()}
 
 // tab icon: a tiny HOG lens whose hairlines turn toward a point orbiting inside it
 {const fav=$("#fav"),fc=document.createElement("canvas");fc.width=fc.height=64;const g=fc.getContext("2d");let k=0;
