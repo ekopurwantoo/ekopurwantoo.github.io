@@ -109,7 +109,7 @@ button:not(:disabled){cursor:pointer}
 <main>
 <section class="band hero" id="top" style="padding-bottom:clamp(48px,7vw,96px)"><div class="wrap">
   <h1>Eko Setyo Purwanto</h1>
-  <p class="role">Lecturer in Computer Science, BINUS University, Jakarta</p>
+  <p class="role">Lecturer in Computer Science, BINUS University, Jakarta, Indonesia</p>
   <dl class="facts">
     <div><dt>University</dt><dd>BINUS University</dd></div>
     <div><dt>Lecturing since</dt><dd>Sep 2020</dd></div>
@@ -338,7 +338,7 @@ button:not(:disabled){cursor:pointer}
   <div class="cols">
     <div><h3>Courses at BINUS</h3><ul><li>Database Technology</li><li>Database Design</li><li><button class="term" type="button" data-t="dm">Data Mining</button></li><li>Internet of Things</li><li>Computer Science Research Methodology</li></ul></div>
     <div><h3>Training and assessing</h3><ul>
-      <li>"Become an AWS Cloud Engineer"<small>Instructor for KOMINFO and Amazon Web Services, three cohorts in 2022, 2023 and 2024</small></li>
+      <li>Become an AWS Cloud Engineer<small>Instructor for KOMINFO and Amazon Web Services, three cohorts in 2022, 2023 and 2024</small></li>
       <li>PPTI program, BCA Learning Institute<small>Database Technology, Jul to Oct 2024</small></li>
       <li>Teacher competency test (UKG), Avicenna schools<small>Assessor for Informatics teachers, primary to senior high, 2026</small></li></ul></div>
   </div>
@@ -623,11 +623,11 @@ const themes=[
  '<path d="M20 86l24-36 18 24 14-18 24 30z"/><circle cx="84" cy="34" r="9"/>']];
 const tname=k=>themes.find(t=>t[0]===k)[1];
 const roles=[
-[2020,"Sep 2020 to now","Lecturer","BINUS University, Faculty of Computer Science, Jakarta","I teach Database Technology, Database Design, Data Mining, Internet of Things and Computer Science Research Methodology to undergraduates, and run the research behind the papers on this page."],
-[2022,"Feb 2022 to now","Enrichment and Employability Program","BINUS University, Jakarta","I build partnerships with companies that open internships and jobs for students, and represent the university in negotiations on collaborations that feed back into the curriculum. I evaluate partner companies against our academic and quality standards, match faculty advisors to students by career goal, and mentor students as they prepare for work."],
-[2017,"Feb 2017 to Feb 2020","IT Support, freelance","Koperasi Mahasiswa UNY, Yogyakarta","Technical support for the student cooperative while I studied."],
-[2018,"Jul to Aug 2018","Intern","PT Global Sukses Solusi, Yogyakarta","Industry internship during my undergraduate degree."]];
-const courses=["Database Technology","Database Design","Data Mining","Internet of Things","Computer Science Research Methodology"];
+[2020,"Sep 2020 to now","Lecturer","BINUS University, School of Computer Science, Jakarta, Indonesia","I teach Database Technology, Database Design, Data Mining, Internet of Things and Computer Science Research Methodology to undergraduates, and run the research behind the papers on this page."],
+[2022,"Feb 2022 to now","Enrichment and Employability Program","BINUS University, Jakarta, Indonesia","I build partnerships with companies that open internships and jobs for students, and represent the university in negotiations on collaborations that feed back into the curriculum. I evaluate partner companies against our academic and quality standards, match faculty advisors to students by career goal, and mentor students as they prepare for work."],
+[2017,"Feb 2017 to Feb 2020","IT Support, Freelance","Koperasi Mahasiswa UNY, Yogyakarta","Technical support for the student cooperative while I studied."],
+[2018,"Jul to Aug 2018","Internship","PT Global Sukses Solusi, Yogyakarta","Industry internship during my undergraduate degree."]];
+const courses=["Database Technology","Database Design","Data Mining","Internet of Things","Research Methodology in Computer Science"];
 console.assert(pubs.length===45&&pubs.every(p=>themes.some(t=>t[0]===p[3])),"paper data");
 
 const tEl=$("#themes"),dEl=$("#detail");let curT="med",swap=0;
