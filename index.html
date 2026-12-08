@@ -79,7 +79,7 @@ button:not(:disabled){cursor:pointer}
 .facts div+div{border-left:1px solid var(--line)}
 .facts dt{font-size:12.5px;color:var(--muted)}
 .facts dd{margin:2px 0 0;font:400 19px/1.25 Newsreader,serif;white-space:nowrap}
-@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:900px){.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.facts dd{white-space:normal}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
 .hero .role{font:400 clamp(18px,1.9vw,22px)/1.4 Newsreader,serif;color:var(--muted);margin:18px 0 0}
 .lensrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(36px,5vw,64px);text-align:left}
 .lens{color:var(--accent);position:relative;width:min(44vw,460px);aspect-ratio:1;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgb(20 20 30/.25);overflow:hidden;cursor:crosshair}
@@ -741,8 +741,8 @@ if(!still){const G="abcdefghijklmnopqrstuvwxyz0123456789#%&*+<>/";
 $("#vpause").addEventListener("click",e=>{const p=$(".venues").classList.toggle("paused");e.currentTarget.setAttribute("aria-pressed",p);e.currentTarget.textContent=p?"Play":"Pause"});
 const Y0=2017,Y1=2027,pos=y=>(y-Y0)/(Y1-Y0)*100;
 $("#axis").innerHTML=`<div></div><div>${Array.from({length:Y1-Y0},(_,i)=>`<span style="left:${pos(Y0+i)}%">${Y0+i}</span>`).join("")}</div>`;
-const NOW=2026.95,spans=[["IT Support",[[2017.1,2020.15,0,0,"Feb 2017 to Feb 2020"]]],["Internship",[[2018.5,2018.67,1,0,"Jul to Aug 2018"]]],["Lecturer",[[2020.7,NOW,0,1,"Sep 2020 to now"]]],["Employability",[[2022.1,NOW,0,1,"Feb 2022 to now"]]],["AWS training",[[2022.2,0,1,0,"Mar to Apr 2022"],[2023.1,0,1,0,"Feb to Mar 2023"],[2024.1,0,1,0,"Feb to Mar 2024"]]],["BCA PPTI",[[2024.5,2024.8,0,0,"Jul to Oct 2024"]]],["UKG assessor",[[2026.83,0,0,1,"Nov 2026"]]]];
-$("#grows").innerHTML=spans.map(([n,segs],r)=>`<div class="grow"><span>${esc(n)}</span><div class="track">${segs.map(([a,b,pt,now,when])=>`<button type="button" class="gb${now?" now end":""}${pt&&!b?" pt":""}" data-t="${esc(when)}" aria-label="${esc(n)}, ${esc(when)}" style="left:${pos(a)}%;width:${b?pos(b)-pos(a):0}%;--d:${r*.09}s"></button>`).join("")}</div></div>`).join("");
+const NOW=2026.95,spans=[["IT Support",[[2017.1,2020.15,0,0,"Feb 2017 to Feb 2020"]]],["Internship",[[2018.5,2018.67,1,0,"Jul to Aug 2018"]]],["Lecturer",[[2020.7,NOW,0,1,"Sep 2020 to now"]]],["Employability",[[2022.1,NOW,0,1,"Feb 2022 to now"]]],["AWS training",[[2022.2,0,1,0,"Mar to Apr 2022"],[2023.1,0,1,0,"Feb to Mar 2023"],[2024.1,0,1,0,"Feb to Mar 2024"]]],["BCA PPTI",[[2024.5,2024.8,0,0,"Jul to Oct 2024"]]],["UKG assessor",[[2026.83,0,1,0,"Nov 2026"]]]];
+$("#grows").innerHTML=spans.map(([n,segs],r)=>`<div class="grow"><span>${esc(n)}</span><div class="track">${segs.map(([a,b,pt,now,when])=>`<button type="button" class="gb${now?" now":""}${now||(b||a)>2025.5?" end":""}${pt&&!b?" pt":""}" data-t="${esc(when)}" aria-label="${esc(n)}, ${esc(when)}" style="left:${pos(a)}%;width:${b?pos(b)-pos(a):0}%;--d:${r*.09}s"></button>`).join("")}</div></div>`).join("");
 const counts=years.map(y=>[y,pubs.filter(p=>p[0]===y).length]),mxc=Math.max(...counts.map(c=>c[1]));
 $("#yrs").innerHTML=counts.map(([y,n],i)=>`<div><b>${n}</b><i style="height:${n/mxc*100}%;--d:${i*.1}s"></i><span>${y}</span></div>`).join("")+`<figcaption>Papers per year</figcaption>`;
 $("#yrs").setAttribute("aria-label","Papers per year: "+counts.map(([y,n])=>`${y}, ${n}`).join("; "));
