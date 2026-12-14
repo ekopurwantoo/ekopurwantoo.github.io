@@ -206,10 +206,30 @@ main,header,footer{position:relative;z-index:1}
 .plist small{display:block;color:var(--muted);font-size:14px}
 .more{margin-top:18px;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--muted);background:none;color:var(--ink);font:500 14.5px "Instrument Sans",sans-serif}
 .more:hover{background:var(--ink);color:var(--bg)}
+.venues{margin-top:clamp(28px,4vh,48px);padding:18px 0;border-block:1px solid var(--line)}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
+.vhead p{margin:0;font-size:clamp(14px,.95vw,18px)}
+.vhead small{color:var(--muted);margin-left:8px;font-size:.9em}
+.lanes{display:grid;gap:6px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lane{display:flex;width:max-content;animation:slide 80s linear infinite}
+.lane.rev{animation-direction:reverse;animation-duration:64s}
+.venues:hover .lane,.venues:focus-within .lane,.venues.paused .lane{animation-play-state:paused}
+.vn{flex:none;margin-right:44px;padding:4px 0;border:0;background:none;color:var(--ink);font:italic 400 clamp(20px,1.7vw,32px) Newsreader,serif;white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+.lane.rev .vn{color:var(--muted)}
+.vn:hover,.vn:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+.vn sup{font:500 12px "Instrument Sans",sans-serif;color:var(--accent);margin-left:5px;font-style:normal}
+.vp{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--muted);background:none;color:var(--ink);font:500 13px "Instrument Sans",sans-serif}
+.vp:hover{background:var(--ink);color:var(--bg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.lanes{mask-image:none}.lane{width:auto;flex-wrap:wrap}.vn[aria-hidden]{display:none}.vp{display:none}}
 mark{background:rgba(224,138,151,.28);color:inherit;border-radius:2px}
 </style>
 <section class="sec" id="papers"><div class="wrap">
   <h2>Papers</h2><p class="lead">Compiled from ORCID and OpenAlex. Scopus counts 42 documents, so a few listed here may sit outside Scopus.</p>
+  <div class="venues" role="region" aria-label="Where my papers are published. Choose a venue to see its papers.">
+    <div class="vhead"><p>Published in <small>pick one to filter the list</small></p><button class="vp" type="button" id="vpause" aria-pressed="false">Pause</button></div>
+    <div class="lanes"><div class="lane" id="laneJ"></div><div class="lane rev" id="laneC"></div></div>
+  </div>
   <div class="ptools"><div><label for="q">Search titles and venues</label><input id="q" type="search" placeholder="Try retinopathy, IoT or 2026" autocomplete="off"></div><output id="pcount" for="q"></output></div>
   <ol class="plist" id="plist"></ol>
   <button class="more" type="button" id="more">Show all papers</button>
@@ -364,6 +384,15 @@ const drawP=()=>{const w=q.value.trim(),lw=w.toLowerCase(),all=pubs.filter(p=>!l
   pl.innerHTML=list.length?list.map(p=>`<li><i>${hl(String(p[0]),w)}</i><span>${hl(p[1],w)}<small>${hl(p[2],w)}</small></span></li>`).join(""):`<li><i></i><span>No paper matches "${esc(w)}". Try a broader word, such as X-ray or IoT.</span></li>`;
   more.hidden=list.length===all.length;more.textContent=`Show all ${all.length} papers`};
 q.addEventListener("input",drawP);more.addEventListener("click",()=>{open=true;drawP()});drawP();
+const journals=[["IJECE","IJECE"],["Procedia Computer Science","Procedia Computer Science"],["ICIC Express Letters","ICIC Express Letters"],["Journal of Computer Science","Journal of Computer Science"],["Int. J. of Emerging Technology and Advanced Engineering","Emerging Technology"],["EMACS Journal","EMACS"]];
+const confs=[["ICERA","ICERA"],["ICoCSETI","ICoCSETI"],["ICADEIS","ICADEIS"],["ICORIS","ICORIS"],["BTS-I2C","BTS-I2C"],["ICIMTech","ICIMTech"],["ICISS","ICISS"],["COSITE","COSITE"],["ICITSI","ICITSI"],["ICON-SONICS","ICON-SONICS"],["ICCSAI","ICCSAI"],["AIP Conference Proceedings","AIP Conference"],["IET Conference Proceedings","IET Conference"]];
+const nVen=k=>pubs.filter(p=>p[2].toLowerCase().includes(k.toLowerCase())).length;
+console.assert([...journals,...confs].reduce((a,[,k])=>a+nVen(k),0)===pubs.length,"every paper sits under exactly one venue");
+// two copies make the loop seamless; only the first copy is reachable by keyboard
+const lane=list=>[0,1].map(c=>list.map(([n,k])=>`<button class="vn" type="button" data-k="${esc(k)}"${c?' tabindex="-1" aria-hidden="true"':""}>${esc(n)}<sup>${nVen(k)}</sup></button>`).join("")).join("");
+$("#laneJ").innerHTML=lane(journals);$("#laneC").innerHTML=lane(confs);
+$(".lanes").addEventListener("click",e=>{const b=e.target.closest(".vn");if(b)window.showPaper(b.dataset.k)});
+$("#vpause").addEventListener("click",e=>{const p=$(".venues").classList.toggle("paused");e.currentTarget.setAttribute("aria-pressed",p);e.currentTarget.textContent=p?"Play":"Pause"});
 window.showPaper=t=>{q.value=t;drawP();$("#papers").scrollIntoView({behavior:still?"auto":"smooth"})};
 tr.addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;q.value=b.dataset.q;drawP();$("#papers").scrollIntoView({behavior:"smooth"})});
 
